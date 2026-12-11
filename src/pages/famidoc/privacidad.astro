@@ -3,7 +3,7 @@
 // App Store). Página estática, fuera de la navegación del sitio.
 export const prerender = true;
 
-const UPDATED = "4 de noviembre de 2026";
+const UPDATED = "11 de diciembre de 2026";
 const CONTACT = "hola@adaptaweb.cl";
 ---
 
@@ -147,8 +147,8 @@ const CONTACT = "hola@adaptaweb.cl";
           <li>Tus documentos se guardan <strong>cifrados en tu teléfono</strong>.</li>
           <li>El texto de los documentos se lee <strong>en el teléfono</strong>, sin enviarlo a internet.</li>
           <li>
-            Si compartes la familia entre varios teléfonos, lo que viaja va <strong>cifrado de punta a punta</strong>:
-            nuestro servidor lo guarda pero no puede leerlo.
+            Si activas la copia en la nube o compartes la familia entre varios teléfonos, lo que viaja va
+            <strong>cifrado de punta a punta</strong>: nuestro servidor lo guarda pero no puede leerlo.
           </li>
           <li>No hay publicidad ni seguimiento, y no vendemos ni compartimos tus datos.</li>
         </ul>
@@ -191,13 +191,15 @@ const CONTACT = "hola@adaptaweb.cl";
         </li>
       </ul>
 
-      <h2>Familia conectada (opcional)</h2>
+      <h2>Copia en la nube y familia conectada (opcional)</h2>
       <p>
-        Si decides compartir la familia entre varios teléfonos, los cambios y documentos se envían a nuestro
-        servidor de sincronización, alojado en Cloudflare. Antes de salir del teléfono se cifran con una clave que
-        solo tienen los teléfonos de tu familia, así que ni nosotros ni Cloudflare podemos leer su contenido.
+        La copia en la nube viene desactivada. Puedes activarla con un solo teléfono, para no perder tus documentos
+        si le pasa algo, o al compartir la familia entre varios teléfonos. En los dos casos funciona igual: los
+        datos de tu familia, los documentos y las fotos se envían a nuestro servidor de sincronización, alojado en
+        Cloudflare. Antes de salir del teléfono se cifran con una clave que solo tienen los teléfonos de tu familia,
+        así que ni nosotros ni Cloudflare podemos leer su contenido.
       </p>
-      <p>Para que la sincronización funcione, el servidor sí guarda sin cifrar:</p>
+      <p>Para que la copia y la sincronización funcionen, el servidor sí guarda sin cifrar:</p>
       <ul>
         <li>el nombre que le pones a cada teléfono (por ejemplo, "Teléfono de Sofi");</li>
         <li>identificadores técnicos de cada teléfono y de la familia, y si cada teléfono está aprobado;</li>
@@ -205,8 +207,9 @@ const CONTACT = "hola@adaptaweb.cl";
         <li>cuántos archivos hay, cuánto pesan y el plan de la familia, para aplicar su límite de espacio.</li>
       </ul>
       <p>
-        Las invitaciones con código QR vencen a los pocos minutos y solo se pueden usar una vez. Si no usas la
-        familia conectada, nada de tu familia sale del teléfono.
+        Las invitaciones con código QR vencen a los pocos minutos y solo se pueden usar una vez. Si no
+        activas la copia en la nube ni conectas otro teléfono, los documentos y datos de tu familia no se envían a
+        nuestro servidor.
       </p>
       <p>
         Como cualquier servicio en internet, Cloudflare procesa la dirección IP de cada conexión y guarda registros
@@ -215,7 +218,7 @@ const CONTACT = "hola@adaptaweb.cl";
 
       <h2>Clave de recuperación</h2>
       <p>
-        Al crear una familia conectada, la app genera una clave de recuperación para que puedas recuperar tus
+        Al activar la copia en la nube o crear una familia conectada, la app genera una clave de recuperación para que puedas recuperar tus
         documentos en un teléfono nuevo si pierdes el tuyo o desinstalas la app. La clave se crea en tu teléfono y
         <strong>nunca se envía a nuestro servidor</strong>: tú eliges dónde guardarla (por ejemplo, en tu correo o en
         un gestor de contraseñas). Quien tenga la clave puede abrir los documentos de la familia, así que no la
@@ -226,7 +229,8 @@ const CONTACT = "hola@adaptaweb.cl";
         familia, otro para comprobar que quien recupera tiene la clave, y la clave de cifrado de la familia dentro de
         un sobre cifrado que solo se abre con tu clave de recuperación. Para evitar intentos de adivinarla, se
         bloquean los intentos fallidos repetidos, y los demás teléfonos de la familia reciben un aviso cuando se usa.
-        Al generar una clave nueva, la anterior deja de servir; al eliminar la familia, se borra todo esto.
+        Solo quien administra la familia puede generar una clave nueva; al hacerlo, la anterior deja de servir. Al
+        desactivar la copia en la nube o eliminar la familia, se borra todo esto.
       </p>
 
       <h2>Planes y pagos</h2>
@@ -289,12 +293,13 @@ const CONTACT = "hola@adaptaweb.cl";
           familia también puede quitarlo.
         </li>
         <li>
-          Cuando borras un documento de la familia conectada, su archivo cifrado se elimina del servidor 30 días
+          Cuando borras un documento que está en la nube, su archivo cifrado se elimina del servidor 30 días
           después, por si fue un error.
         </li>
         <li>
-          Los datos cifrados de una familia conectada se guardan en el servidor mientras la familia exista. Quien
-          administra la familia puede eliminarla desde la app, y eso borra de inmediato todos sus archivos y datos
+          Los datos cifrados se guardan en el servidor mientras la copia en la nube esté activa o la familia
+          conectada exista. Quien administra la familia puede desactivar la copia en la nube o eliminar la familia
+          desde la app, y eso borra de inmediato todos sus archivos y datos
           del servidor. También puedes escribirnos a <a href={`mailto:${CONTACT}`}>{CONTACT}</a> indicando el
           nombre de un teléfono de la familia, y los eliminaremos en un plazo máximo de 30 días.
         </li>
