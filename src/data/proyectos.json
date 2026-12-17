@@ -587,30 +587,6 @@
     }
   },
   {
-    "slug": "adaptaweb",
-    "name": "AdaptaWeb",
-    "type": "Sitio web",
-    "entity": "Proyecto propio",
-    "startDate": "2026-05",
-    "description": "Landing de mi marca de desarrollo: servicios de software, apps móviles, integraciones y soporte, con las aplicaciones que tengo en producción y formulario de contacto.",
-    "keywords": [
-      "Astro",
-      "React",
-      "Tailwind CSS",
-      "Three.js",
-      "GSAP"
-    ],
-    "url": "https://www.adaptaweb.cl/",
-    "urlLabel": "Visitar sitio",
-    "thumb": {
-      "src": "/media/thumbs/adaptaweb.webp",
-      "frame": "browser",
-      "domain": "adaptaweb.cl",
-      "alt": "AdaptaWeb: portada del sitio",
-      "video": "/media/adaptaweb/web.mp4"
-    }
-  },
-  {
     "slug": "bank-craft",
     "name": "Bank Craft",
     "type": "App web + IoT",
@@ -683,22 +659,6 @@
         "caption": "Frecuencia y horarios de los avisos",
         "title": "Configuración"
       }
-    ]
-  },
-  {
-    "slug": "sistema-dgm",
-    "name": "Sistema de control de acceso y casino DGM",
-    "type": "Web + apps móviles",
-    "entity": "Workmate",
-    "startDate": "2018-10",
-    "description": "Sistema de control de acceso y casino en operación en faena. Fui su desarrollador principal (web en Laravel + MongoDB y aplicaciones móviles) y hoy lo monitoreo y doy soporte diario a la web y las apps.",
-    "summary": "Desarrollador principal; hoy monitoreo y soporte diario de la web y las apps móviles.",
-    "keywords": [
-      "PHP",
-      "Laravel",
-      "MongoDB",
-      "Docker",
-      "Apps móviles"
     ]
   }
 ]
