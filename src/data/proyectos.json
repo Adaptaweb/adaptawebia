@@ -172,124 +172,6 @@
     ]
   },
   {
-    "slug": "gestion-presupuesto",
-    "name": "Kuentas Klaras",
-    "type": "App web (PWA)",
-    "entity": "Proyecto propio",
-    "startDate": "2026-05",
-    "description": "Gestión de finanzas personales: gastos por categoría y tarjeta, cuotas, suscripciones y cuentas de ahorro, con bancos chilenos y sugerencias con IA. En producción como app web instalable.",
-    "keywords": [
-      "React",
-      "Node.js"
-    ],
-    "url": "https://gastos.adaptaweb.cl/",
-    "media": [
-      {
-        "src": "/media/gastos/transacciones",
-        "title": "Transacciones",
-        "caption": "Presupuesto, revisión de pendientes e ingreso manual (datos ficticios)",
-        "device": "phone"
-      },
-      {
-        "src": "/media/gastos/cuotas",
-        "title": "Cuotas",
-        "caption": "Cuotas y suscripciones del mes, con alta de Netflix (datos ficticios)",
-        "device": "phone"
-      },
-      {
-        "src": "/media/gastos/ahorros",
-        "title": "Ahorros",
-        "caption": "Cuentas de ahorro: nueva cuenta y depósito (datos ficticios)",
-        "device": "phone"
-      },
-      {
-        "src": "/media/gastos/resumen",
-        "title": "Resumen",
-        "caption": "Disponible del mes con detalle de cuotas, gastos y suscripciones",
-        "device": "phone"
-      }
-    ],
-    "thumb": {
-      "base": "/media/gastos/transacciones",
-      "frame": "phone",
-      "alt": "Kuentas Klaras: transacciones del mes"
-    },
-    "urlLabel": "Abrir app"
-  },
-  {
-    "slug": "ideas-blueprint",
-    "name": "Ideas Blueprint",
-    "type": "Plataforma web",
-    "entity": "Proyecto propio",
-    "startDate": "2026-06",
-    "description": "Plataforma para gestionar ideas de mejora de principio a fin: tablero kanban con prioridades, taller visual para maquetar cada idea sobre capturas con pines de problema y mejora, y modo presentación. Suma herramientas de trabajo diario: homologación de planillas Excel de personal a CSV y gestión de contactos por centro de trabajo con auditoría de cambios.",
-    "summary": "Tablero kanban, taller visual y modo presentación para ideas de mejora, más homologación de Excel y gestión de clientes.",
-    "keywords": [
-      "Astro",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "PostgreSQL",
-      "Konva"
-    ],
-    "url": "https://ideas.adaptaweb.cl/",
-    "urlLabel": "Visitar sitio",
-    "media": [
-      {
-        "src": "/media/ideas/tablero",
-        "title": "Tablero",
-        "caption": "Tablero kanban por estado y columna de prioridades"
-      },
-      {
-        "src": "/media/ideas/taller",
-        "title": "Taller y presentación",
-        "caption": "Taller visual con línea de tiempo y modo presentación"
-      },
-      {
-        "src": "/media/ideas/homologacion",
-        "title": "Homologación",
-        "caption": "Excel de personal convertido a CSV (datos ficticios)"
-      },
-      {
-        "src": "/media/ideas/clientes",
-        "title": "Clientes",
-        "caption": "Contactos por centro de trabajo (datos ficticios)"
-      }
-    ],
-    "thumb": {
-      "base": "/media/ideas/tablero",
-      "frame": "browser",
-      "domain": "ideas.adaptaweb.cl",
-      "alt": "Ideas Blueprint: tablero de ideas"
-    }
-  },
-  {
-    "slug": "kecomo",
-    "name": "KeComo",
-    "type": "App móvil",
-    "entity": "Proyecto propio",
-    "startDate": "2026-06",
-    "description": "App para registrar los alimentos que consumes y detectar posibles alérgenos, con reportes en PDF.",
-    "keywords": [
-      "Flutter",
-      "Riverpod",
-      "SQLite",
-      "PDF"
-    ],
-    "media": [
-      {
-        "src": "/media/kecomo/app",
-        "caption": "Registro de comidas, reacciones y resumen semanal",
-        "device": "phone"
-      }
-    ],
-    "thumb": {
-      "base": "/media/kecomo/app",
-      "frame": "phone",
-      "alt": "KeComo: pantalla Hoy con el registro de comidas"
-    }
-  },
-  {
     "slug": "lector-acceso",
     "name": "Lector de acceso offline-first",
     "type": "App Flutter",
@@ -385,91 +267,438 @@
   },
   {
     "slug": "famidoc",
-    "name": "FamiDoc",
+    "name": "Famidoc",
+    "type": "App Flutter",
+    "entity": "Proyecto propio",
+    "startDate": "2026-10",
+    "description": "Los documentos, la agenda y los avisos de toda la familia en el teléfono: compártele un PDF o una foto y la app lo cifra, lee su texto sin internet y propone de quién es, de qué tipo y cuándo vence. Sin cuentas ni publicidad.",
+    "summary": "Comparte un documento y se ordena solo: OCR en el teléfono, agenda familiar, remedios, trámites y avisos de vencimiento, con sincronización cifrada de extremo a extremo entre los teléfonos de la familia. Disponible en Google Play.",
+    "keywords": [
+      "Flutter",
+      "Riverpod",
+      "drift",
+      "ML Kit",
+      "Cloudflare Workers",
+      "Firebase",
+      "RevenueCat"
+    ],
+    "thumb": {
+      "src": "/media/famidoc/inicio.webp",
+      "frame": "phone",
+      "alt": "Famidoc: inicio con la familia, la tarjeta de emergencia y lo de hoy"
+    },
+    "highlights": [
+      {
+        "title": "Se ordena solo",
+        "text": "Comparte un PDF o una foto desde WhatsApp, el correo o la cámara; la app lee el texto en el teléfono, propone de quién es por RUT o nombre y qué tipo de documento es, y aprende de cada corrección."
+      },
+      {
+        "title": "Agenda de la familia",
+        "text": "Calendario por mes o en lista con controles, pagos, vencimientos y cumpleaños; remedios con horario y registro de tomas, y trámites asignados a cada persona."
+      },
+      {
+        "title": "Fichas y emergencia",
+        "text": "Ficha de cada integrante, mascota, casa y auto con sus datos y documentos; lectura de la cédula y la licencia en el teléfono, y tarjeta «Mostrar al médico» a pantalla completa."
+      },
+      {
+        "title": "Familia conectada y privada",
+        "text": "Base y archivos cifrados en el teléfono, bloqueo con huella o PIN y sincronización entre los teléfonos de la familia por QR, cifrada de extremo a extremo con un servidor en Cloudflare que nunca puede leer nada."
+      }
+    ],
+    "stores": {
+      "googlePlay": "https://play.google.com/store/apps/details?id=cl.famidoc.app",
+      "ios": "soon"
+    },
+    "gallery": [
+      {
+        "src": "/media/famidoc/play-1-inicio.webp",
+        "caption": "Los documentos de tu familia, en orden"
+      },
+      {
+        "src": "/media/famidoc/play-2-familia-conectada.webp",
+        "caption": "Toda la familia, con la misma información"
+      },
+      {
+        "src": "/media/famidoc/play-3-compartir.webp",
+        "caption": "Compártelo y se ordena solo"
+      },
+      {
+        "src": "/media/famidoc/play-4-agenda.webp",
+        "caption": "La agenda de la familia"
+      },
+      {
+        "src": "/media/famidoc/play-5-vencimientos.webp",
+        "caption": "Te avisa antes de que venza"
+      },
+      {
+        "src": "/media/famidoc/play-6-ficha.webp",
+        "caption": "Remedios y datos clave a mano"
+      },
+      {
+        "src": "/media/famidoc/play-7-auto-casa-mascotas.webp",
+        "caption": "Personas, mascotas, casa y auto"
+      },
+      {
+        "src": "/media/famidoc/play-8-emergencia.webp",
+        "caption": "Lo importante, a un toque"
+      }
+    ],
+    "promo": {
+      "src": "/media/famidoc/presentacion.mp4",
+      "poster": "/media/famidoc/presentacion.webp",
+      "caption": "Video de presentación de Famidoc (música original, datos ficticios)",
+      "vertical": false,
+      "youtube": "https://www.youtube.com/watch?v=gTb30ZhP7JM"
+    },
+    "url": "/famidoc/privacidad",
+    "urlLabel": "Política de privacidad"
+  },
+  {
+    "slug": "gestion-presupuesto",
+    "name": "Kuentas Klaras",
+    "type": "App web (PWA)",
+    "entity": "Proyecto propio",
+    "startDate": "2026-05",
+    "description": "Finanzas personales sin claves del banco: reenvías los avisos de compra de tu correo y cada gasto llega solo, con su comercio y su categoría. Cuotas, suscripciones, topes por categoría, ahorros con metas y alertas, en una app web instalable.",
+    "keywords": [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Gemini",
+      "Cloudflare Workers",
+      "PWA"
+    ],
+    "highlights": [
+      {
+        "title": "Gastos que llegan solos",
+        "text": "Un filtro de Gmail u Outlook reenvía solo los avisos de compra a un Worker de correo en Cloudflare; el servidor los lee, reconoce el comercio con su logo y anota la compra. Sin conectarse al banco ni pedir claves."
+      },
+      {
+        "title": "Cartolas y bancos chilenos",
+        "text": "Lectura de cartolas en PDF de tarjetas, cuentas corrientes y líneas de crédito de Banco de Chile, BCI, Itaú, Santander, Tenpo y otros, con conciliación para no duplicar movimientos."
+      },
+      {
+        "title": "Clasificación con IA",
+        "text": "Gemini clasifica cada movimiento en compras, cuotas, suscripciones, transferencias o ingresos, y las categorías aprenden de cada corrección."
+      },
+      {
+        "title": "Control del mes",
+        "text": "Cuotas y suscripciones con lo que falta pagar, compras en dólares convertidas, topes por categoría con alertas push y por correo, resumen semanal y ahorros con metas y proyección."
+      },
+      {
+        "title": "Producto completo",
+        "text": "App instalable (PWA) en iPhone, Android y computador, landing con video, prueba gratis de 40 días y cobro por suscripción con Mercado Pago, con webhooks verificados contra la API."
+      }
+    ],
+    "url": "https://kuentasklaras.cl/",
+    "media": [
+      {
+        "src": "/media/gastos/transacciones",
+        "title": "Transacciones",
+        "caption": "Presupuesto, revisión de pendientes e ingreso manual (datos ficticios)",
+        "device": "phone"
+      },
+      {
+        "src": "/media/gastos/cuotas",
+        "title": "Cuotas",
+        "caption": "Cuotas y suscripciones del mes, con alta de Netflix (datos ficticios)",
+        "device": "phone"
+      },
+      {
+        "src": "/media/gastos/ahorros",
+        "title": "Ahorros",
+        "caption": "Cuentas de ahorro: nueva cuenta y depósito (datos ficticios)",
+        "device": "phone"
+      },
+      {
+        "src": "/media/gastos/resumen",
+        "title": "Resumen",
+        "caption": "Disponible del mes con detalle de cuotas, gastos y suscripciones",
+        "device": "phone"
+      }
+    ],
+    "thumb": {
+      "base": "/media/gastos/transacciones",
+      "frame": "phone",
+      "alt": "Kuentas Klaras: transacciones del mes"
+    },
+    "urlLabel": "Abrir app",
+    "promo": {
+      "src": "/media/gastos/presentacion.mp4",
+      "poster": "/media/gastos/presentacion.webp",
+      "caption": "Video de presentación de Kuentas Klaras (datos ficticios)"
+    },
+    "summary": "Los gastos llegan solos desde los avisos del banco: lectura de correos y cartolas de más de 8 bancos chilenos, clasificación con IA que aprende de ti, topes con alertas push y cobro por suscripción. En producción."
+  },
+  {
+    "slug": "panel-proyectos",
+    "name": "Panel de Proyectos",
+    "type": "App de escritorio",
+    "entity": "Proyecto propio · uso personal",
+    "startDate": "2026-10",
+    "description": "Mi centro de mando en Windows: levanta y detiene cada proyecto local revisando antes sus puertos, vigila sus webs y el PC, y una mascota 3D que obedece a la voz avisa de correos, reuniones, caídas y alarmas, y maneja la casa y sus cámaras.",
+    "summary": "App de escritorio para uso personal: proyectos locales con sus puertos y webs, monitor de hardware y procesos, asistente por voz con palabra de activación, reglas automáticas, cámaras y control de la casa con Home Assistant.",
+    "keywords": [
+      "Python",
+      "pywebview",
+      "JavaScript",
+      "Three.js",
+      "Home Assistant",
+      "Vosk",
+      "Gemini"
+    ],
+    "thumb": {
+      "base": "/media/panel/proyectos",
+      "still": true,
+      "frame": "browser",
+      "domain": "Panel de Proyectos",
+      "alt": "Panel de Proyectos: proyectos locales con su estado, puertos y web pública",
+      "wide": true
+    },
+    "highlights": [
+      {
+        "title": "Proyectos locales",
+        "text": "Cada proyecto con sus puertos, contenedores Docker, rama de git y recursos; antes de levantarlo revisa que ningún puerto esté tomado y ofrece liberarlo."
+      },
+      {
+        "title": "Webs públicas",
+        "text": "Comprueba cada dominio, mide la respuesta, guarda disponibilidad de 24 h y 7 días, y avisa si una web cae o un certificado está por vencer."
+      },
+      {
+        "title": "Monitor del PC",
+        "text": "Uso y temperatura de CPU, GPU y RAM, discos, servidores de la casa y procesos de desarrollo, con detección de procesos colgados en bucle."
+      },
+      {
+        "title": "Asistente por voz",
+        "text": "Escucha una palabra de activación sin internet (Vosk) y resuelve lo dicho con un catálogo de frases; lo que no reconoce lo decide Gemini entre las acciones disponibles. Responde con voces neuronales y maneja notas, alarmas, temporizadores y tareas."
+      },
+      {
+        "title": "Reglas automáticas",
+        "text": "A tal hora o cada tantos minutos, si pasa algo, di o haz esto: reglas que corren solas, más un resumen del día y un mini reproductor que controla la música que suena en Windows."
+      },
+      {
+        "title": "Casa y cámaras",
+        "text": "Luces, escenas, TV, aspiradora y riego de Home Assistant; cámaras en vivo desde go2rtc en una Raspberry Pi 5, con movimiento y fotos, a través de un puente local que nunca expone la clave al navegador."
+      },
+      {
+        "title": "Mascota de escritorio",
+        "text": "El panel puede reducirse a un personaje 3D sobre el escritorio que muestra los proyectos al pasar el mouse, lee los avisos en voz alta y cambia de ánimo según su estado."
+      }
+    ],
+    "shots": [
+      {
+        "src": "/media/panel/proyectos",
+        "caption": "Proyectos locales con puertos, web pública, git y recursos, y el mini reproductor de música (datos ficticios)",
+        "title": "Proyectos"
+      },
+      {
+        "src": "/media/panel/monitor",
+        "caption": "Monitor: problemas por revisar, hardware, procesos de desarrollo y discos (datos ficticios)",
+        "title": "Monitor"
+      },
+      {
+        "src": "/media/panel/agenda",
+        "caption": "Hoy: agenda del día, alarmas y temporizadores, y correos sin leer (datos ficticios)",
+        "title": "Hoy"
+      },
+      {
+        "src": "/media/panel/ha",
+        "caption": "Casa: escenas y accesorios de Home Assistant, al estilo de la app Casa de iOS (datos ficticios)",
+        "title": "Casa"
+      },
+      {
+        "src": "/media/panel/mascota",
+        "caption": "Modo mascota: el panel se reduce a un personaje sobre el escritorio con la lista de proyectos (modelo 3D de Gengar por nguyenlouis32, CC BY 4.0)",
+        "title": "Modo mascota"
+      }
+    ]
+  },
+  {
+    "slug": "kecomo",
+    "name": "KeComo",
     "type": "App móvil",
     "entity": "Proyecto propio",
     "startDate": "2026-06",
-    "description": "Gestión documental para la familia, con OCR en el teléfono y cifrado local.",
-    "summary": "Escáner con OCR corriendo en el teléfono, cifrado local, desbloqueo biométrico y avisos de vencimiento antes de que caduque algo.",
-    "highlights": [
-      "El texto se reconoce sin enviar la foto a ningún lado",
-      "Se abre con huella o reconocimiento facial",
-      "Avisa 30 días antes del vencimiento"
-    ],
+    "description": "App para registrar los alimentos que consumes y detectar posibles alérgenos, con reportes en PDF.",
     "keywords": [
       "Flutter",
-      "Drift",
-      "ML Kit",
-      "local_auth",
-      "Cloudflare Worker"
+      "Riverpod",
+      "SQLite",
+      "PDF"
     ],
-    "url": "/famidoc/privacidad",
-    "urlLabel": "Política de privacidad",
     "media": [
       {
-        "still": "/media/famidoc/inicio.png",
-        "caption": "Inicio: documentos de la familia y próximos vencimientos",
-        "title": "Inicio",
+        "src": "/media/kecomo/app",
+        "caption": "Registro de comidas, reacciones y resumen semanal",
         "device": "phone"
       }
-    ]
+    ],
+    "thumb": {
+      "base": "/media/kecomo/app",
+      "frame": "phone",
+      "alt": "KeComo: pantalla Hoy con el registro de comidas"
+    }
   },
   {
-    "slug": "banco-de-tareas",
-    "name": "Banco de Tareas",
-    "type": "Plataforma web + bot",
+    "slug": "ideas-blueprint",
+    "name": "Ideas Blueprint",
+    "type": "Plataforma web",
     "entity": "Proyecto propio",
-    "startDate": "2026-03",
-    "description": "Tareas gamificadas que se aprueban desde Telegram.",
-    "summary": "Un bot avisa cuando alguien marca una tarea, el panel lleva el saldo y la casa reacciona sola.",
-    "highlights": [
-      "Se aprueba o se rechaza desde el chat, sin entrar al panel",
-      "Cada tarea suma puntos canjeables",
-      "Levanta completo con un docker compose up"
-    ],
+    "startDate": "2026-06",
+    "description": "Plataforma para gestionar ideas de mejora de principio a fin: tablero kanban con prioridades, taller visual para maquetar cada idea sobre capturas con pines de problema y mejora, y modo presentación. Suma herramientas de trabajo diario: homologación de planillas Excel de personal a CSV y gestión de contactos por centro de trabajo con auditoría de cambios.",
+    "summary": "Tablero kanban, taller visual y modo presentación para ideas de mejora, más homologación de Excel y gestión de clientes.",
     "keywords": [
       "Astro",
-      "SQLite",
-      "Telegraf",
-      "Docker"
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "PostgreSQL",
+      "Konva"
     ],
-    "url": "https://tareas.adaptaweb.cl",
-    "urlLabel": "tareas.adaptaweb.cl",
+    "url": "https://ideas.adaptaweb.cl/",
+    "urlLabel": "Visitar sitio",
     "media": [
       {
-        "still": "/media/tareas/panel.jpg",
-        "caption": "Panel de tareas con el saldo de cada integrante",
-        "title": "Panel"
+        "src": "/media/ideas/tablero",
+        "title": "Tablero",
+        "caption": "Tablero kanban por estado y columna de prioridades"
+      },
+      {
+        "src": "/media/ideas/taller",
+        "title": "Taller y presentación",
+        "caption": "Taller visual con línea de tiempo y modo presentación"
+      },
+      {
+        "src": "/media/ideas/homologacion",
+        "title": "Homologación",
+        "caption": "Excel de personal convertido a CSV (datos ficticios)"
+      },
+      {
+        "src": "/media/ideas/clientes",
+        "title": "Clientes",
+        "caption": "Contactos por centro de trabajo (datos ficticios)"
+      }
+    ],
+    "thumb": {
+      "base": "/media/ideas/tablero",
+      "frame": "browser",
+      "domain": "ideas.adaptaweb.cl",
+      "alt": "Ideas Blueprint: tablero de ideas"
+    }
+  },
+  {
+    "slug": "adaptaweb",
+    "name": "AdaptaWeb",
+    "type": "Sitio web",
+    "entity": "Proyecto propio",
+    "startDate": "2026-05",
+    "description": "Landing de mi marca de desarrollo: servicios de software, apps móviles, integraciones y soporte, con las aplicaciones que tengo en producción y formulario de contacto.",
+    "keywords": [
+      "Astro",
+      "React",
+      "Tailwind CSS",
+      "Three.js",
+      "GSAP"
+    ],
+    "url": "https://www.adaptaweb.cl/",
+    "urlLabel": "Visitar sitio",
+    "thumb": {
+      "src": "/media/thumbs/adaptaweb.webp",
+      "frame": "browser",
+      "domain": "adaptaweb.cl",
+      "alt": "AdaptaWeb: portada del sitio",
+      "video": "/media/adaptaweb/web.mp4"
+    }
+  },
+  {
+    "slug": "bank-craft",
+    "name": "Bank Craft",
+    "type": "App web + IoT",
+    "entity": "Proyecto propio",
+    "startDate": "2026-04",
+    "description": "Tareas del hogar gamificadas al estilo Minecraft: los padres aprueban por Telegram y Home Assistant reacciona en casa.",
+    "keywords": [
+      "Python",
+      "Flask",
+      "Telegram",
+      "Home Assistant",
+      "Raspberry Pi"
+    ],
+    "thumb": {
+      "src": "/media/thumbs/bank-craft.webp",
+      "frame": "browser",
+      "domain": "tareas.adaptaweb.cl",
+      "alt": "Bank Craft: misiones del día"
+    }
+  },
+  {
+    "slug": "smart-riego",
+    "name": "Smart Riego",
+    "type": "App web + IoT",
+    "entity": "Proyecto propio",
+    "startDate": "2026-05",
+    "description": "Calendario de riego del jardín: calcula los próximos riegos según la frecuencia, avisa por Telegram y Home Assistant a las horas configuradas y se marca como regado desde el mismo mensaje.",
+    "summary": "Calendario de riego con avisos por Telegram y Home Assistant; un botón en el mensaje confirma el riego y recalcula el ciclo.",
+    "keywords": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Telegram",
+      "Docker"
+    ],
+    "thumb": {
+      "base": "/media/riego/calendario",
+      "still": true,
+      "frame": "browser",
+      "domain": "Smart Riego · CasaOS",
+      "alt": "Smart Riego: calendario con riegos hechos, pendientes y próximos"
+    },
+    "highlights": [
+      {
+        "title": "Ciclo automático",
+        "text": "A partir del último riego y la frecuencia en días, el calendario marca lo regado, lo pendiente de hoy y los próximos riegos."
+      },
+      {
+        "title": "Avisos con respuesta",
+        "text": "A las horas configuradas llega un mensaje por Telegram con el botón «Ya regué», que registra el riego sin abrir la app; también avisa a Home Assistant por webhook."
+      },
+      {
+        "title": "Corre en casa",
+        "text": "Contenedor Docker en CasaOS con SQLite y un programador de tareas para los avisos."
+      }
+    ],
+    "shots": [
+      {
+        "src": "/media/riego/calendario",
+        "caption": "Calendario: regado, regar hoy y próximos riegos",
+        "title": "Calendario"
+      },
+      {
+        "src": "/media/riego/marcar",
+        "caption": "Marcar un día como regado recalcula el ciclo",
+        "title": "Marcar riego"
+      },
+      {
+        "src": "/media/riego/configuracion",
+        "caption": "Frecuencia y horarios de los avisos",
+        "title": "Configuración"
       }
     ]
   },
   {
-    "slug": "riego-automatico",
-    "name": "Riego automático",
-    "type": "API + IoT",
-    "entity": "Proyecto propio",
-    "startDate": "2026-08",
-    "description": "Programación de riego con tareas en segundo plano y control del hardware.",
-    "summary": "Todo servido desde un contenedor que corre en la misma casa, sin depender de un servicio externo.",
-    "highlights": [
-      "Horarios por zona, distintos para cada día",
-      "Sigue regando aunque se caiga internet",
-      "La misma API sirve para el panel y para el hardware"
-    ],
+    "slug": "sistema-dgm",
+    "name": "Sistema de control de acceso y casino DGM",
+    "type": "Web + apps móviles",
+    "entity": "Workmate",
+    "startDate": "2018-10",
+    "description": "Sistema de control de acceso y casino en operación en faena. Fui su desarrollador principal (web en Laravel + MongoDB y aplicaciones móviles) y hoy lo monitoreo y doy soporte diario a la web y las apps.",
+    "summary": "Desarrollador principal; hoy monitoreo y soporte diario de la web y las apps móviles.",
     "keywords": [
-      "FastAPI",
-      "APScheduler",
-      "IoT",
-      "Docker"
-    ],
-    "url": "https://plantas.adaptaweb.cl",
-    "urlLabel": "plantas.adaptaweb.cl",
-    "media": [
-      {
-        "still": "/media/riego/calendario.jpg",
-        "caption": "Calendario de riegos por zona, con lo hecho y lo pendiente",
-        "title": "Calendario"
-      }
+      "PHP",
+      "Laravel",
+      "MongoDB",
+      "Docker",
+      "Apps móviles"
     ]
   }
 ]

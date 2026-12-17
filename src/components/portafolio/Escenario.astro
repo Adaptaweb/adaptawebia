@@ -1,20 +1,22 @@
 ---
-// El fondo detrás de las demos es el mismo clip, ampliado y desenfocado,
-// reproduciéndose en sincronía con el primer video del escenario. Sigue los
-// cambios de clip y de tema, así que el fondo toma el color de lo que se ve
-// en pantalla. `backdrop` es la base del clip con el que arranca; cuando el
-// proyecto solo tiene una captura fija, se omite y queda el fondo plano.
+// El fondo detrás de las demos es la misma pantalla, ampliada y desenfocada.
+// Con clips se reproduce en sincronía con el primer video del escenario; con
+// imágenes copia la que se está viendo. Sigue los cambios de pantalla y de
+// tema, así que el fondo toma el color de lo que se ve. `backdrop` es la base
+// del clip con el que arranca y `backdropImg` la imagen; sin ninguno queda el
+// fondo plano.
 interface Props {
   backdrop?: string;
+  backdropImg?: string;
   class?: string;
 }
 
-const { backdrop, class: className } = Astro.props;
+const { backdrop, backdropImg, class: className } = Astro.props;
 ---
 
 <div class:list={["stage", className]} data-stage>
   {
-    backdrop && (
+    backdrop ? (
       <video
         class="backdrop"
         data-stage-backdrop
@@ -27,28 +29,44 @@ const { backdrop, class: className } = Astro.props;
         aria-hidden="true"
         tabindex="-1"
       />
-    )
+    ) : backdropImg ? (
+      <img class="backdrop" data-stage-backdrop src={backdropImg} alt="" aria-hidden="true" loading="lazy" decoding="async" />
+    ) : null
   }
   <div class="content"><slot /></div>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>("[data-stage]").forEach((stage) => {
-    const backdrop = stage.querySelector<HTMLVideoElement>("[data-stage-backdrop]");
+    const backdrop = stage.querySelector<HTMLElement>("[data-stage-backdrop]");
+    if (!backdrop) return;
+
+    if (backdrop instanceof HTMLImageElement) {
+      const leader = stage.querySelector<HTMLImageElement>(".content .rep-frame > img");
+      if (!leader) return;
+      new MutationObserver(() => {
+        if (backdrop.getAttribute("src") !== leader.getAttribute("src")) {
+          backdrop.src = leader.getAttribute("src") ?? "";
+        }
+      }).observe(leader, { attributes: true, attributeFilter: ["src"] });
+      return;
+    }
+
+    const video = backdrop as HTMLVideoElement;
     const leader = stage.querySelector<HTMLVideoElement>(".content video");
-    if (!backdrop || !leader) return;
+    if (!leader) return;
 
     const follow = () => {
-      if (backdrop.getAttribute("src") !== leader.getAttribute("src")) {
-        backdrop.poster = leader.poster;
-        backdrop.src = leader.getAttribute("src") ?? "";
+      if (video.getAttribute("src") !== leader.getAttribute("src")) {
+        video.poster = leader.poster;
+        video.src = leader.getAttribute("src") ?? "";
       }
-      if (leader.paused) backdrop.pause();
-      else backdrop.play().catch(() => {});
+      if (leader.paused) video.pause();
+      else video.play().catch(() => {});
     };
     const sync = () => {
-      if (Math.abs(backdrop.currentTime - leader.currentTime) > 0.3) {
-        backdrop.currentTime = leader.currentTime;
+      if (Math.abs(video.currentTime - leader.currentTime) > 0.3) {
+        video.currentTime = leader.currentTime;
       }
     };
 
@@ -61,7 +79,7 @@ const { backdrop, class: className } = Astro.props;
     leader.addEventListener("pause", follow);
     leader.addEventListener("seeked", sync);
     leader.addEventListener("timeupdate", sync);
-    backdrop.addEventListener("loadeddata", sync);
+    video.addEventListener("loadeddata", sync);
   });
 </script>
 

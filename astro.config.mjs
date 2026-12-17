@@ -26,6 +26,11 @@ export default defineConfig({
       },
     }),
   ],
+  // Proyectos que cambiaron de slug al tomar la data del portafolio personal.
+  redirects: {
+    '/portafolio/banco-de-tareas': '/portafolio/bank-craft',
+    '/portafolio/riego-automatico': '/portafolio/smart-riego',
+  },
   adapter: vercel(),
   output: 'server',
 });

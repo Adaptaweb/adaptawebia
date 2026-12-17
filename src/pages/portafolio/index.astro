@@ -12,7 +12,7 @@ export const prerender = true;
 
 <BaseLayout
   title="Portafolio — AdaptaWeb"
-  description="Nueve sistemas en producción: control de acceso, gestión de gastos, kanban visual, apps móviles offline y automatización en casa. Con qué se construyó cada uno y por qué."
+  description="Control de acceso, finanzas personales, gestión documental, apps móviles offline y automatización en casa: con qué se construyó cada uno y por qué."
 >
   <div class="aw-landing" style="width: 100%; overflow-x: clip; background: #07080A">
     <Nav />
@@ -35,6 +35,12 @@ export const prerender = true;
             return (
               <li class="pf-card">
                 <a href={`/portafolio/${p.slug}`}>
+                  {!c && (
+                    <span class="pf-shot pf-shot-vacio" aria-hidden="true">
+                      <span>{p.entity}</span>
+                      <small>En operación · sin capturas públicas</small>
+                    </span>
+                  )}
                   {c && (
                     <span class:list={["pf-shot", `pf-shot-${c.device === "phone" ? "phone" : "win"}`]}>
                       {/* La misma captura, ampliada y desenfocada, pinta el fondo. */}

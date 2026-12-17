@@ -1,30 +1,28 @@
 ---
-// Una sola ventana (o un teléfono) que reproduce varios clips seguidos, con
-// pestañas para saltar entre ellos. Cada `src` es la base de un par
-// claro/oscuro; de cuál se ve se encarga Demos.astro.
-interface Clip {
-  src?: string;
-  still?: string;
-  caption: string;
-  title?: string;
-  device?: "phone" | "tablet";
-}
+// Una sola ventana (o un teléfono) que muestra varias pantallas seguidas, con
+// pestañas para saltar entre ellas. Una lista es toda de clips o toda de
+// imágenes: clips y capturas con `src` tienen par claro/oscuro, y de cuál se
+// ve se encarga Demos.astro; `still` es una imagen única.
+import type { Medio } from "@/lib/proyectos";
 
 interface Props {
-  clips: Clip[];
+  clips: Medio[];
   app?: string;
-  device?: "phone" | "tablet" | "web";
 }
 
 const { clips, app = "adaptaweb" } = Astro.props;
 const [primero] = clips;
-// El marco lo manda el clip que se está viendo, no el reproductor: en la misma
-// ventana conviven el panel web, el teléfono y la tablet de un mismo proyecto.
-const formato = (c: Clip) => c.device ?? "web";
-const device = formato(primero);
+// El marco lo manda la pantalla que se está viendo, no el reproductor: en la
+// misma ventana conviven el panel web, el teléfono y la tablet de un proyecto.
+const device = primero.device ?? "web";
+const esClip = Boolean(primero.src && !primero.foto);
+const imagen = (m: Medio) => (m.src ? `${m.src}-claro.webp` : m.still);
+// Sin títulos y con muchas pantallas, las pestañas serían frases largas:
+// mejor puntos, con la frase en el pie.
+const puntos = clips.length > 4 && clips.every((c) => !c.title);
 ---
 
-<figure class:list={["rep", device]} data-playlist={JSON.stringify(clips)}>
+<figure class:list={["rep", device, !esClip && primero.src && "foto"]} data-playlist={JSON.stringify(clips)}>
   <div class="rep-frame">
     <div class="dev-win-bar" aria-hidden="true">
       <i style="background: #FF5F57" />
@@ -37,7 +35,7 @@ const device = formato(primero);
     <span class="dev-side" aria-hidden="true" />
 
     {
-      primero.src ? (
+      esClip ? (
         <video
           data-autoplay
           data-base={primero.src}
@@ -50,7 +48,14 @@ const device = formato(primero);
           aria-label={primero.caption}
         />
       ) : (
-        <img src={primero.still} alt={primero.caption} loading="lazy" decoding="async" />
+        <img
+          data-base={primero.src}
+          data-phase={primero.src ? "claro" : undefined}
+          src={imagen(primero)}
+          alt={primero.caption}
+          loading="lazy"
+          decoding="async"
+        />
       )
     }
   </div>
@@ -62,10 +67,16 @@ const device = formato(primero);
 
   {
     clips.length > 1 && (
-      <div class="rep-tabs" role="tablist" aria-label="Pantallas de la demo">
+      <div class:list={["rep-tabs", puntos && "rep-puntos"]} role="tablist" aria-label="Pantallas de la demo">
         {clips.map((c, i) => (
-          <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} data-index={i}>
-            {c.title ?? c.caption}
+          <button
+            type="button"
+            role="tab"
+            aria-selected={i === 0 ? "true" : "false"}
+            aria-label={puntos ? c.caption : undefined}
+            data-index={i}
+          >
+            {!puntos && (c.title ?? c.caption)}
           </button>
         ))}
       </div>
@@ -74,39 +85,74 @@ const device = formato(primero);
 </figure>
 
 <script>
-  import { changeClip, type Phase } from "@/lib/demo-tema";
+  import { changeClip, clipUrl, type Phase } from "@/lib/demo-tema";
+  import type { Medio } from "@/lib/proyectos";
 
-  type Clip = { src?: string; still?: string; caption: string; title?: string; device?: string };
+  // Lo que dura cada imagen antes de pasar a la siguiente.
+  const PAUSA_IMAGEN = 5000;
 
   // La fase que muestra el Demos que contiene al elemento (clara si no hay).
   const faseDe = (el: Element): Phase =>
     (el.closest<HTMLElement>("[data-demo-mode]")?.dataset.phase as Phase | undefined) ?? "claro";
 
+  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   document.querySelectorAll<HTMLElement>("[data-playlist]").forEach((root) => {
-    const clips: Clip[] = JSON.parse(root.dataset.playlist ?? "[]");
+    const clips: Medio[] = JSON.parse(root.dataset.playlist ?? "[]");
     const video = root.querySelector("video");
+    const img = root.querySelector<HTMLImageElement>(".rep-frame > img");
     const titulo = root.querySelector<HTMLElement>("[data-title]");
     const pie = root.querySelector<HTMLElement>("[data-caption]")!;
     const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    if (!video || clips.length < 2) return;
+    if ((!video && !img) || clips.length < 2) return;
     let actual = 0;
+    let timer: number | undefined;
+    let visible = false;
 
     function mostrar(i: number) {
       actual = (i + clips.length) % clips.length;
       const clip = clips[actual];
-      if (!clip.src) return;
-      // El marco acompaña al clip: web, teléfono o tablet.
-      root.classList.remove("web", "phone", "tablet");
+      // El marco acompaña a la pantalla: web, teléfono, tablet o lámina.
+      root.classList.remove("web", "phone", "tablet", "lamina");
       root.classList.add(clip.device || "web");
-      changeClip(video!, clip.src, faseDe(root));
-      video!.setAttribute("aria-label", clip.caption);
+      if (video && clip.src) {
+        changeClip(video, clip.src, faseDe(root));
+        video.setAttribute("aria-label", clip.caption);
+      } else if (img) {
+        if (clip.src) {
+          const fase = faseDe(root);
+          img.dataset.base = clip.src;
+          img.dataset.phase = fase;
+          img.src = clipUrl(clip.src, fase, "webp");
+        } else if (clip.still) {
+          img.src = clip.still;
+        }
+        img.alt = clip.caption;
+        programar();
+      }
       if (titulo) titulo.textContent = clip.title ?? clip.caption;
       pie.textContent = clip.caption;
       tabs.forEach((t, j) => t.setAttribute("aria-selected", String(j === actual)));
     }
 
-    // Al terminar un clip pasa solo al siguiente, como una presentación.
-    video.addEventListener("ended", () => mostrar(actual + 1));
+    // Las imágenes avanzan solas mientras se ven, como los clips al terminar.
+    function programar() {
+      clearTimeout(timer);
+      if (!img || quieto || !visible) return;
+      timer = window.setTimeout(() => {
+        if (!document.hidden) mostrar(actual + 1);
+        else programar();
+      }, PAUSA_IMAGEN);
+    }
+
+    if (video) video.addEventListener("ended", () => mostrar(actual + 1));
+    if (img) {
+      new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        if (visible) programar();
+        else clearTimeout(timer);
+      }, { threshold: 0.35 }).observe(root);
+    }
     tabs.forEach((t, i) => t.addEventListener("click", () => mostrar(i)));
   });
 </script>
@@ -142,6 +188,9 @@ const device = formato(primero);
     object-position: top left;
     background: #0f1113;
   }
+
+  /* Las capturas fijas son de 1440 x 900: se ven completas. */
+  .rep.web.foto img { aspect-ratio: 1440 / 900; }
 
   /* La tablet: pantalla 1440 x 900 dentro de su marco. */
   .rep.tablet .rep-frame {
@@ -182,6 +231,20 @@ const device = formato(primero);
     object-fit: cover; border-radius: 29px; background: #0f1113;
   }
 
+  /* Lámina de la ficha de la tienda: imagen 9:16 sin marco de aparato. */
+  .rep.lamina .rep-frame {
+    position: relative;
+    width: min(100%, 320px);
+    aspect-ratio: 720 / 1280;
+    overflow: hidden;
+    border-radius: 22px;
+    background: #0f1113;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.12),
+      0 40px 80px -32px rgb(0 0 0 / 0.95);
+  }
+  .rep.lamina img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
   figcaption {
     display: inline-flex; align-items: center; gap: 9px;
     padding: 7px 14px; border-radius: 999px;
@@ -211,6 +274,22 @@ const device = formato(primero);
   .rep-tabs button[aria-selected="true"] {
     background-color: #45FF8C; border-color: #45FF8C; color: #04150B; font-weight: 650;
   }
+
+  .rep-puntos { gap: 4px; }
+  .rep-tabs.rep-puntos button {
+    display: grid; place-items: center;
+    min-height: 0; width: 28px; height: 28px; padding: 0;
+    border: 0; background-color: transparent;
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .rep-tabs.rep-puntos button::before {
+    content: ""; width: 8px; height: 8px; border-radius: 999px;
+    background: rgb(255 255 255 / 0.28);
+    transition: width .3s, background-color .3s;
+  }
+  .rep-tabs.rep-puntos button:hover::before { background: rgb(255 255 255 / 0.55); }
+  .rep-tabs.rep-puntos button[aria-selected="true"] { background-color: transparent; }
+  .rep-tabs.rep-puntos button[aria-selected="true"]::before { width: 22px; background: #45FF8C; }
 
   @media (prefers-reduced-motion: reduce) {
     .rep-live { animation: none; }

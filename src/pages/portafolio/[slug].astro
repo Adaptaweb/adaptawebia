@@ -7,7 +7,8 @@ import Demos from "@/components/portafolio/Demos.astro";
 import Escenario from "@/components/portafolio/Escenario.astro";
 import Reproductor from "@/components/portafolio/Reproductor.astro";
 import Onda from "@/components/portafolio/Onda.astro";
-import { proyectos, fecha, partirHighlights, type Proyecto } from "@/lib/proyectos";
+import Cabecera from "@/components/portafolio/Cabecera.astro";
+import { proyectos, pantallas, partirHighlights, type Proyecto } from "@/lib/proyectos";
 import "@/styles/landing.css";
 import "@/styles/portafolio.css";
 
@@ -31,9 +32,13 @@ const { frases, fichas } = partirHighlights(p.highlights);
 
 // Todas las pantallas en un solo reproductor: en una columna que se queda
 // quieta no caben tres marcos, y el formato lo pone cada clip.
-const medios = p.media ?? [];
-const hayClips = medios.some((m) => m.src);
-const fondo = medios.find((m) => m.src)?.src;
+const medios = pantallas(p);
+// El selector claro/oscuro solo tiene sentido con pares claro/oscuro.
+const hayPares = medios.some((m) => m.src);
+const fondo = medios.find((m) => m.src && !m.foto)?.src;
+const fondoImg = fondo
+  ? undefined
+  : medios[0] && (medios[0].src ? `${medios[0].src}-claro.webp` : medios[0].still);
 
 const columnas = p.architecture
   ? [
@@ -55,7 +60,9 @@ const bloques = [
   Boolean(p.decisions),
   Boolean(p.results),
 ].filter(Boolean).length;
-const cabeceraAlLado = bloques <= 1;
+// El video de presentación va en la banda de la cabecera, antes que las
+// demos, así que con video la cabecera siempre tiene banda propia.
+const cabeceraAlLado = bloques <= 1 && !p.promo;
 
 const CABECERA = "#1F1F1F";
 const CUERPO = "#0E1110";
@@ -74,36 +81,31 @@ const PIE = "#060708";
           <>
             <section class="cs-sec" style={`background: ${CABECERA}`}>
               <div class="cs">
-          <a class="cs-volver" href="/portafolio">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
-            Portafolio
-          </a>
+          <Cabecera p={p} />
 
-          <header>
-            <p class="cs-meta">
-              <span>{p.type}</span>
-              <span>{p.entity}</span>
-              <span>{fecha(p.startDate, p.endDate)}</span>
-            </p>
-            <h1>{p.name}</h1>
-            <p class="cs-desc">{p.summary ?? p.description}</p>
-
-            <ul class="cs-keys">{p.keywords.map((k) => <li>{k}</li>)}</ul>
-
-            {
-              p.url && (
-                <a
-                  class="cs-live"
-                  href={p.url}
-                  target={p.url.startsWith("http") ? "_blank" : undefined}
-                  rel={p.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                >
-                  {p.urlLabel ?? "Verlo en vivo"}
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                </a>
-              )
-            }
-          </header>
+          {
+            p.promo && (
+              <figure class:list={["cs-promo", p.promo.vertical && "vertical"]}>
+                <video
+                  src={p.promo.src}
+                  poster={p.promo.poster}
+                  controls
+                  playsinline
+                  preload="metadata"
+                  aria-label={p.promo.caption}
+                />
+                <figcaption>
+                  {p.promo.caption}
+                  {p.promo.youtube && (
+                    <a href={p.promo.youtube} target="_blank" rel="noopener noreferrer">
+                      Ver en YouTube
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
+                    </a>
+                  )}
+                </figcaption>
+              </figure>
+            )
+          }
               </div>
             </section>
             <Onda de={CABECERA} a={CUERPO} />
@@ -119,8 +121,8 @@ const PIE = "#060708";
           {
             medios.length > 0 && (
               <aside class="cs-escena">
-                <Demos selector={hayClips}>
-                  <Escenario backdrop={fondo}>
+                <Demos selector={hayPares}>
+                  <Escenario backdrop={fondo} backdropImg={fondoImg}>
                     <Reproductor clips={medios} app={p.shortName ?? p.name} />
                   </Escenario>
                 </Demos>
@@ -132,36 +134,7 @@ const PIE = "#060708";
             {
               cabeceraAlLado && (
                 <div class="cs-cab-lado">
-            <a class="cs-volver" href="/portafolio">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg>
-              Portafolio
-            </a>
-
-            <header>
-              <p class="cs-meta">
-                <span>{p.type}</span>
-                <span>{p.entity}</span>
-                <span>{fecha(p.startDate, p.endDate)}</span>
-              </p>
-              <h1>{p.name}</h1>
-              <p class="cs-desc">{p.summary ?? p.description}</p>
-
-              <ul class="cs-keys">{p.keywords.map((k) => <li>{k}</li>)}</ul>
-
-              {
-                p.url && (
-                  <a
-                    class="cs-live"
-                    href={p.url}
-                    target={p.url.startsWith("http") ? "_blank" : undefined}
-                    rel={p.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                  >
-                    {p.urlLabel ?? "Verlo en vivo"}
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg>
-                  </a>
-                )
-              }
-            </header>
+            <Cabecera p={p} />
                 </div>
               )
             }
@@ -176,7 +149,7 @@ const PIE = "#060708";
                       {fichas.map((d) => (
                         <li>
                           <h3>{d.title}</h3>
-                          <p>{d.body}</p>
+                          <p>{d.text}</p>
                         </li>
                       ))}
                     </ul>
@@ -193,7 +166,7 @@ const PIE = "#060708";
                     {p.uxDetails.map((d) => (
                       <li>
                         <h3>{d.title}</h3>
-                        <p>{d.body}</p>
+                        <p>{d.text}</p>
                       </li>
                     ))}
                   </ul>
@@ -250,7 +223,7 @@ const PIE = "#060708";
                     {p.decisions.map((d) => (
                       <li>
                         <h3>{d.title}</h3>
-                        <p>{d.body}</p>
+                        <p>{d.text}</p>
                       </li>
                     ))}
                   </ul>

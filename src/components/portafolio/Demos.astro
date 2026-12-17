@@ -1,5 +1,5 @@
 ---
-// Zona de demos cuyas capturas pueden verse en su versión clara u oscura
+// Zona de demos cuyos clips y capturas pueden verse en su versión clara u oscura
 // (la página sigue oscura). Selector: Auto, que alterna cada 10 s con el
 // barrido, Claro u Oscuro.
 interface Props {
@@ -27,7 +27,7 @@ const { class: className, selector = true } = Astro.props;
 </div>
 
 <script>
-  import { loadClip, switchPhase, type Mode, type Phase } from "@/lib/demo-tema";
+  import { clipUrl, loadClip, switchPhase, type Mode, type Phase } from "@/lib/demo-tema";
 
   // Cada visita empieza en Auto; una elección manual dura lo que la página.
   const AUTO_INTERVAL = 10_000;
@@ -42,6 +42,12 @@ const { class: className, selector = true } = Astro.props;
       if (v.dataset.phase === phase) return;
       if (v.paused) loadClip(v, v.dataset.base!, phase);
       else switchPhase(v, phase);
+    });
+    // Las capturas fijas cambian de imagen sin más.
+    root.querySelectorAll<HTMLImageElement>("img[data-base]").forEach((img) => {
+      if (img.dataset.phase === phase) return;
+      img.dataset.phase = phase;
+      img.src = clipUrl(img.dataset.base!, phase, "webp");
     });
   }
 

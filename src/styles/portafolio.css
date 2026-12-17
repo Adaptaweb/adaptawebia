@@ -83,6 +83,19 @@
 .pf-screen { display: block; position: relative; aspect-ratio: 16 / 10; }
 .pf-screen img, .pf-screen video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 
+/* Sin capturas que mostrar (sistemas de clientes): el nombre de quien lo usa. */
+.pf-shot-vacio {
+  display: grid; place-content: center; justify-items: center; gap: 10px;
+  background:
+    radial-gradient(60% 70% at 50% 40%, rgba(69,255,140,.12), transparent 70%),
+    #0C0D0F;
+}
+.pf-shot-vacio span { font-size: 34px; font-weight: 750; letter-spacing: -.04em; color: #F5F5F7; }
+.pf-shot-vacio small {
+  font-family: "Space Mono", monospace; font-size: 11px;
+  letter-spacing: .12em; text-transform: uppercase; color: #6B7A72;
+}
+
 .pf-hover { position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease; }
 .pf-phone .pf-hover { inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); }
 .pf-hover.viendo { opacity: 1; }
@@ -207,6 +220,42 @@
   transition: background .35s, border-color .35s;
 }
 .aw-landing .cs-live:hover { background: rgba(69,255,140,.1); border-color: rgba(69,255,140,.6); }
+
+/* Enlace en vivo, insignia de la tienda y aviso de iOS en una fila. */
+.cs-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.aw-landing .cs-play { display: block; border-radius: 10px; transition: transform .25s ease; }
+.aw-landing .cs-play:hover { transform: translateY(-2px); }
+.cs-play img { display: block; width: auto; height: 48px; }
+.cs-pronto {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border-radius: 999px; border: 1px dashed var(--borde-fuerte);
+  font-size: 13px; color: var(--tenue);
+}
+
+/* Video de presentación: primero que las demos, con sus controles. */
+.cs-promo { margin: 56px 0 0; display: grid; gap: 14px; justify-items: center; }
+.cs-promo video {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: 20px; background: #0c0d0f;
+  border: 1px solid var(--borde);
+  box-shadow: 0 42px 86px -36px rgb(0 0 0 / .95), 0 30px 90px -44px rgb(69 255 140 / .3);
+}
+.cs-promo.vertical video { width: min(100%, 380px); aspect-ratio: 9 / 16; }
+.cs-promo figcaption {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px;
+  font-size: 14px; color: var(--tenue); text-align: center;
+}
+.aw-landing .cs-promo figcaption a {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--acento); font-weight: 600; text-decoration: none;
+}
+.aw-landing .cs-promo figcaption a:hover { text-decoration: underline; }
+
+/* Las láminas de la tienda también se limitan al alto de la ventana. */
+.cs-escena .rep.lamina .rep-frame {
+  width: auto;
+  height: min(560px, calc(100svh - 300px));
+}
 
 .cs-escena .demos { gap: 14px; }
 /* Dentro de la columna el marco se limita al alto de la ventana, o la demo
